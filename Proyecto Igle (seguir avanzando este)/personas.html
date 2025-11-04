@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Gestión de Personas</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Menú de Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary justify-content-center">
+        <div class="navbar-nav">
+            <a class="nav-item nav-link" href="index.html">Inicio</a>
+            <a class="nav-item nav-link" href="personas.html">Personas</a>
+            <a class="nav-item nav-link" href="asistencia.html">Asistencia</a>
+            <a class="nav-item nav-link" href="reportes.html">Reporte</a>
+            <a class="nav-item nav-link" href="login.html">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container mt-5">
+        <h2 class="text-center">Gestión de Personas</h2>
+        
+        <!-- Formulario para agregar personas -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                Agregar Persona
+            </div>
+            <div class="card-body">
+                <form id="form-personas">
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="apellido">Apellido</label>
+                            <input type="text" class="form-control" id="apellido" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefono" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="fecha_nacimiento">Fecha de Nacimiento</label>
+                            <input type="date" class="form-control" id="fecha_nacimiento" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Agregar Persona</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Filtro de búsqueda -->
+        <div class="form-group">
+            <input type="text" id="buscar" class="form-control" placeholder="Buscar personas...">
+        </div>
+
+        <!-- Tabla de personas -->
+        <table class="table table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Teléfono</th>
+                    <th>Fecha de Nacimiento</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-personas">
+                <!-- Las personas agregadas aparecerán aquí -->
+            </tbody>
+        </table>
+
+        <!-- Botón para exportar la lista de personas -->
+        <button id="exportar" class="btn btn-success mt-3">Exportar Lista a Archivo de Texto</button>
+    </div>
+
+    <!-- Scripts de Bootstrap y JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="js/personas.js"></script>
+</body>
+</html>

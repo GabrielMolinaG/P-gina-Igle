@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Reportes de Asistencia</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Menú de Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary justify-content-center">
+        <div class="navbar-nav">
+            <a class="nav-item nav-link" href="index.html">Inicio</a>
+            <a class="nav-item nav-link" href="personas.html">Personas</a>
+            <a class="nav-item nav-link" href="asistencia.html">Asistencia</a>
+            <a class="nav-item nav-link" href="reportes.html">Reporte</a>
+            <a class="nav-item nav-link" href="login.html">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container mt-5">
+        <h2 class="text-center">Generar Reporte de Asistencia</h2>
+
+        <!-- Formulario para seleccionar fecha o rango de fechas -->
+        <form id="form-reportes" class="bg-light p-4 rounded shadow-sm">
+            <div class="form-group">
+                <label for="tipo-reporte">Tipo de Reporte:</label>
+                <select id="tipo-reporte" class="form-control" required>
+                    <option value="fecha">Fecha Específica</option>
+                    <option value="rango">Rango de Fechas</option>
+                </select>
+            </div>
+            <div id="rango-fechas" class="d-none">
+                <div class="form-group">
+                    <label for="fecha-inicio">Fecha de Inicio:</label>
+                    <input type="date" id="fecha-inicio" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="fecha-fin">Fecha de Fin:</label>
+                    <input type="date" id="fecha-fin" class="form-control">
+                </div>
+            </div>
+            <div id="fecha-especifica">
+                <div class="form-group">
+                    <label for="fecha-report">Fecha:</label>
+                    <input type="date" id="fecha-report" class="form-control">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Generar Reporte</button>
+        </form>
+
+        <div class="form-group mt-4">
+            <input type="text" id="filtro-reportes" class="form-control" placeholder="Buscar persona en el reporte">
+        </div>
+
+        <!-- Tabla de reportes -->
+        <table id="tabla-reportes" class="table table-bordered d-none">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Fecha</th>
+                    <th>Asistencia</th>
+                </tr>
+            </thead>
+            <tbody id="tbody-reportes">
+                <!-- Los reportes generados aparecerán aquí -->
+            </tbody>
+        </table>
+
+        <!-- Botón para exportar el reporte a archivo de texto -->
+        <button id="exportar-reportes" class="btn btn-success mt-3 d-none">Exportar Reporte a Archivo de Texto</button>
+    </div>
+
+    <!-- Scripts de Bootstrap y JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="js/reportes.js"></script>
+</body>
+</html>

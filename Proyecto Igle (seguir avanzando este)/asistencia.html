@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Gestión de asistencia</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="bg-primary text-white text-center py-3">
+        <h1>Registro de Asistencia</h1>
+        <nav>
+            <ul class="nav justify-content-center">
+                <li class="nav-item"><a class="nav-link text-white" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="personas.html">Personas</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="asistencia.html">Asistencia</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="reportes.html">Reportes</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#" onclick="cerrarSesion()">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="container my-4">
+        <form id="form-asistencia" class="bg-light p-4 rounded shadow-sm">
+            <h2>Registro de Asistencia</h2>
+            <div class="form-group">
+                <label for="fecha">Fecha:</label>
+                <input type="date" id="fecha" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar Asistencia</button>
+        </form>
+        
+        <h2 class="mt-4">Lista de Personas</h2>
+        <form id="form-lista-personas">
+            <input type="text" id="filtro-personas" class="form-control mb-3" placeholder="Buscar persona">
+            <ul id="lista-personas" class="list-group">
+                <!-- Ejemplo de item en la lista de personas -->
+                <li class="list-group-item">
+                    <span>Juan Pérez</span>
+                    <input type="checkbox" class="ml-auto">
+                </li>
+                <li class="list-group-item">
+                    <span>Ana Gómez</span>
+                    <input type="checkbox" class="ml-auto">
+                </li>
+                <!-- Más personas aquí -->
+            </ul>
+        </form>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="js/asistencia.js"></script>
+</body>
+</html>
